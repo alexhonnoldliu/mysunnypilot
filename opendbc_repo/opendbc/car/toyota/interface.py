@@ -149,6 +149,13 @@ class CarInterface(CarInterfaceBase):
       if ret.flags & ToyotaFlags.HYBRID.value:
         ret.longitudinalActuatorDelay = 0.05
 
+    # 为汉兰达TSS1添加启动参数配置
+    if candidate == CAR.TOYOTA_HIGHLANDER:
+      ret.startingState = True
+      ret.vEgoStarting = 0.25  # 降低启动速度阈值，从0.5降至0.25 m/s
+      ret.startAccel = 1.2     # 设置启动加速度，适合重型SUV
+      ret.stoppingDecelRate = 0.4  # 更平滑的停止减速度
+
     return ret
 
   @staticmethod
